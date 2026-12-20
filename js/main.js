@@ -140,6 +140,13 @@
     if (img.complete && img.naturalWidth === 0) fallback();
   });
 
+  // Hero fills the screen below the top bar and menu: measure their height
+  const heroEl = document.querySelector(".hero");
+  if (heroEl) {
+    const setHead = () => document.documentElement.style.setProperty("--head", heroEl.offsetTop + "px");
+    setHead(); addEventListener("resize", setHead); addEventListener("load", setHead);
+  }
+
   // 8. Lightbox — click a photo to view it large; arrows (or ← → keys) step through the others
   const lb = document.querySelector(".lightbox");
   if (lb) {
