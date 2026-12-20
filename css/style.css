@@ -94,6 +94,10 @@ main,footer,section{position:relative;z-index:1}
 .slide .ph img{object-fit:cover}
 .slide.on .ph img{animation:heroZoom 7s ease-out both}
 @keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+/* Framing: which part of each photo stays in view when the screen crops it */
+.slide img[src*="hero-5"]{object-position:50% 40%}
+.slide img[src*="hero-6"]{object-position:50% 50%}
+.slide img[src*="hero-7"]{object-position:50% 30%}
 .slide .txt{position:absolute;left:48px;bottom:80px;z-index:2;max-width:400px}
 .slide h1{color:#fff;font-size:clamp(20px,2.2vw,30px);font-weight:700;letter-spacing:-.01em;line-height:1.12;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .slide p{color:rgba(255,255,255,.9);font-size:13.5px;line-height:1.55;margin:8px 0 16px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
