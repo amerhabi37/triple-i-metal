@@ -14,6 +14,7 @@
     mail: S.email && "mailto:" + S.email,
     wa: S.whatsapp && "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent("Hello, " + (S.name || "") + "."),
     map: S.address && "https://maps.google.com/?q=" + encodeURIComponent(S.address),
+    directions: S.address && "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(S.address),
     instagram: S.instagram, facebook: S.facebook, tiktok: S.tiktok
   };
   document.querySelectorAll("[data-link]").forEach(el => {
@@ -132,6 +133,13 @@
     document.querySelectorAll(".pgrid .proj").forEach(p => p.classList.toggle("hide", f !== "all" && p.dataset.cat !== f));
   }));
 
+  // Grid photos use a small preview copy; if a preview is missing, fall back to the full photo
+  document.querySelectorAll("img[data-full]").forEach(img => {
+    const fallback = () => { if (img.getAttribute("src") !== img.dataset.full) img.src = img.dataset.full; };
+    img.addEventListener("error", fallback);
+    if (img.complete && img.naturalWidth === 0) fallback();
+  });
+
   // 8. Lightbox — click a photo to view it large; arrows (or ← → keys) step through the others
   const lb = document.querySelector(".lightbox");
   if (lb) {
@@ -144,7 +152,7 @@
     const show = n => {
       at = (n + list.length) % list.length;
       const p = list[at], img = p.querySelector("img");
-      box.innerHTML = img ? `<img src="${img.getAttribute("src")}" alt="${img.alt}">` : "";
+      box.innerHTML = img ? `<img src="${img.dataset.full || img.getAttribute("src")}" alt="${img.alt}">` : "";
       cap.textContent = p.querySelector("h4")?.textContent || "";
       prev.hidden = next.hidden = list.length < 2;
     };

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amerhabi37.github.io/triple-i-metal/sitemap.xml

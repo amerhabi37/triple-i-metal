@@ -23,7 +23,7 @@ Upload photos into the **`images`** folder with these exact names
 | `hero-1.jpg` … `hero-7.jpg` | Homepage – the 7 big sliding photos (wide, about 1920 × 1080). Their headlines are in `index.html` (search for `HERO SLIDER`) |
 | `project-1.jpg` … `project-18.jpg` | Projects page (1–8 also show on the homepage) |
 | `service-1.jpg` … `service-4.jpg` | Services – appear when hovering each service (1 Fences, 2 Gates, 3 Canopies, 4 Stairs), and as the banner of each service page |
-| `gallery/fences/`, `gallery/gates/`, `gallery/canopies/`, `gallery/stairs/` | The photos shown on each service's page (`fences.html`, `gates.html`, `canopies.html`, `stairs.html`). To add a photo, put it in the folder and copy one `<div class="proj">` line in that page, changing the file name |
+| `gallery/fences/`, `gallery/gates/`, `gallery/canopies/`, `gallery/stairs/` | The photos shown on each service's page (`fences.html`, `gates.html`, `canopies.html`, `stairs.html`). To add a photo, put it in the folder and copy one `<div class="proj">` line in that page, changing the file name. The `thumbs/` folders hold small preview copies so pages load fast; they're optional (a missing preview falls back to the full photo) |
 | `band.jpg` | Dark photo strip "Have a project in mind?" |
 | `banner-projects.jpg` | Top of the Projects page |
 
@@ -62,3 +62,8 @@ images/           ← logo and photos
 
 The contact form opens WhatsApp with the customer's request already written
 (or their email app if the WhatsApp number in `config.js` is empty).
+
+## Search engines (SEO)
+- Each page has its own title and Google description in the `<head>` (look for `<title>` and `<meta name="description">`).
+- `index.html` also has a block of business details for Google (`<script type="application/ld+json">`): name, address, phone, services. Update it if those change.
+- `sitemap.xml` lists every page. If you add a page, add a line for it. If the site moves to your own domain (e.g. tripleimetal.com), replace `https://amerhabi37.github.io/triple-i-metal/` with the new address in `sitemap.xml`, `robots.txt` and the `<!-- SEO -->` blocks.
