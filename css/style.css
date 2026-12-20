@@ -82,9 +82,9 @@ main,footer,section{position:relative;z-index:1}
 .nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 
 /* ---------- Hero slider ----------
-   1080px wide (the photos' real size) on a dark band. Words sit on the photo, bottom-left.
+   Full screen width, filling the screen below the menu (like simteclb.com). Words sit on the photo, bottom-left.
    Each photo fills the frame (no side bars) and slowly zooms out when its slide shows. */
-.hero{position:relative;z-index:1;max-width:1080px;margin:0 auto;aspect-ratio:16/9;overflow:hidden;background:#1b1c1e;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax)}
+.hero{position:relative;z-index:1;width:100%;height:calc(100vh - var(--head,112px));height:calc(100svh - var(--head,112px));min-height:520px;overflow:hidden;background:#1b1c1e}
 .slides{position:absolute;inset:0}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s}
 .slide.on{opacity:1;visibility:visible}
